@@ -176,6 +176,9 @@ CHmap 'it' "'[V']"
 -- ch:,u
 map 'ü' [["*p'[V']>.]]
 
+-- shift colon: LUUUuuUUUAAa prompt
+map 'ß' ':='
+
 map 'p' '<Plug>(miniyank-autoput)'
 map 'P' '<Plug>(miniyank-autoPut)'
 map '<Leader>t' '<Plug>(miniyank-startput)'
@@ -186,6 +189,9 @@ map '<Leader>C' '<Plug>(miniyank-cycle)'
 map '<Leader>b' '<Plug>(miniyank-toblock)'
 map '<Leader>l' '<Plug>(miniyank-toline)'
 map '<Leader>k' '<Plug>(miniyank-tochar)'
+
+-- more mini.operators are probably useful, but this is the burning muscle memory
+vim.keymap.set('x', 'X', function() require'mini.operators'.exchange'visual' end)
 
 -- errorlist
 
@@ -224,6 +230,9 @@ chmap 'aw' '<Plug>(argclinic-prevend)'
 -- TODO: more which are conditional
 chmap 'id' '<cmd>lua vim.lsp.buf.definition()<cr>'
 CHmap 'id' '<cmd>lua vim.lsp.buf.declaration()<cr>'
+chmap 'ac' '<cmd>lua vim.lsp.buf.code_action()<cr>'
+chmap 'cn' '<cmd>lua vim.lsp.buf.rename()<cr>'
+chmap 'mv' '<cmd>lua vim.diagnostic.open_float()<cr>'
 
 -- omap ie <Plug>(argclinic-selectarg)
 -- xmap ie <Plug>(argclinic-selectarg)
@@ -359,6 +368,8 @@ require('gitsigns').setup {
 chmap 'tn' '<cmd>Gitsigns next_hunk<cr>'
 CHmap 'tn' '<cmd>Gitsigns prev_hunk<cr>'
 chmap 'og' ':<c-u>Gitsigns toggle<c-z>'
+chmap 'kb' ':<c-u>Gitsigns blame' -- kit blame
+chmap 'kd' ':<c-u>Gitsigns diffthis ' -- kit diff
 -- }}}
 -- extui {{{
 require'vim._core.ui2'.enable {

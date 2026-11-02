@@ -30,14 +30,19 @@ function h.ft.c()
   h.brackety()
   if h.has_clangd then
     h.clangd()
+    vim.bo.omnifunc=vim.lsp.omnifunc -- should've been the default:(
   end
   vim.treesitter.start()
+end
+function h.ft.cpp()
+  h.ft.c()
 end
 function h.ft.lua()
   bmap 'n' '<Plug>ch:un' '<Plug>(Luadev-RunLine)'
   bmap 'n' '<Plug>ch:ud' '<Plug>(Luadev-RunWord)'
   bmap 'v' '<Plug>ch:un' '<Plug>(Luadev-Run)'
-  bmap 'i' '<Plug>ch:.u' '<Plug>(Luadev-Complete)'
+  -- do not, builtin lua omnifunc is always better
+  -- bmap 'i' '<Plug>ch:.u' '<Plug>(Luadev-Complete)'
 end
 function h.ft.zig()
   vim.treesitter.start()
@@ -112,7 +117,7 @@ end
 function h.clangd()
   vim.lsp.start {
     name = 'clangd';
-    cmd = {h.clangd_path, '-query-driver=/home/bfredl/dev/DelugeFirmware/toolchain/v16/linux-x86_64/arm-none-eabi-gcc/bin/arm-none-eabi-*'};
+    cmd = {h.clangd_path, '-query-driver=/home/bfredl/dev/DelugeFirmware/toolchain/v*/linux-x86_64/arm-none-eabi-gcc/bin/arm-none-eabi-*'};
     root_dir = h.root_pattern {
       'compile_commands.json';
       'compile_flags.txt';
